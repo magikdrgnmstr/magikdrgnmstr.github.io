@@ -89,7 +89,7 @@
             text-align: left; /* Left align text inside container for forms */
             box-sizing: border-box;
         }
-        /* 📋 Columns */
+         /* 📋 Columns */
         .contact-info {
             width: 45%;
         }
@@ -101,8 +101,20 @@
             border: 1px solid orange;
             box-sizing: border-box;
         }
+        /* 📱 Stack the columns on narrow screens */
+        @media (max-width: 800px) {
+            main {
+                flex-direction: column;
+            }
+            .contact-info,
+            .form-container {
+                width: 100%;
+            }
+        }
         .email-text {
-            font-size: 1.15em; /* Adjusted size slightly to fit the container bounds */
+            font-size: 1.15em;
+            ...
+
             color: #cc0000;
             display: block;
             margin-top: 10px;
