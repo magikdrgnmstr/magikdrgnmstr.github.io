@@ -153,6 +153,47 @@
             box-shadow: 0 0 15px #28a745;
             transform: scale(1.02);
         }
+        /* 🟢 FORMSPREE AJAX MESSAGING */
+        .form-msg {
+            display: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            text-shadow: none;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .form-msg-success {
+            background: rgba(40, 167, 69, 0.9);
+            border: 1px solid #28a745;
+            color: #ffffff;
+        }
+        .form-msg-error {
+            background: rgba(204, 0, 0, 0.9);
+            border: 1px solid #cc0000;
+            color: #ffffff;
+        }
+        .field-error {
+            display: block;
+            color: #ff6b6b;
+            font-size: 15px;
+            font-weight: bold;
+            text-shadow: none;
+            margin-top: 4px;
+        }
+        .it-form input[aria-invalid="true"],
+        .it-form select[aria-invalid="true"],
+        .it-form textarea[aria-invalid="true"] {
+            border: 2px solid #cc0000;
+            background: #ffe6e6;
+        }
+        .submit-btn:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
         /* 🏁 Professional Footer Styling */
         footer {
             background: rgba(0, 0, 0, 0.85);
@@ -204,26 +245,45 @@
         <!-- RIGHT COLUMN: Commercial Lead Capture Form -->
         <div class="form-container">
             <h2 style="color: yellow; margin-top: 0; font-size: 26px; text-align: center; text-shadow: none;">IT Service Request</h2>
-            <!-- 🟢 INTEGRATED LIVE FORMSPREE LINK BELOW -->
-            <form action="formspree.io" method="POST" class="it-form">
+
+            <div data-fs-success class="form-msg form-msg-success"></div>
+            <div data-fs-error class="form-msg form-msg-error"></div>
+
+            <!-- 🟢 FORMSPREE AJAX FORM — action kept as no-JS fallback -->
+            <form id="it-service-form" action="https://formspree.io/f/xjglzyzy" method="POST" class="it-form">
+                <input type="hidden" name="_subject" value="New IT Service Request from rt9east-itservices.com">
+                <input type="hidden" name="_replyto" value="email">
+
                 <label for="name">Your Name / Contact *</label>
-                <input type="text" id="name" name="name" required placeholder="John Doe">
+                <input type="text" id="name" name="name" required placeholder="John Doe" data-fs-field>
+                <span class="field-error" data-fs-error="name"></span>
+
                 <label for="company">Business Name (If Applicable)</label>
-                <input type="text" id="company" name="company" placeholder="Company LLC">
+                <input type="text" id="company" name="company" placeholder="Company LLC" data-fs-field>
+                <span class="field-error" data-fs-error="company"></span>
+
                 <label for="email">Email Address *</label>
-                <input type="email" id="email" name="email" required placeholder="johndoe@email.com">
+                <input type="email" id="email" name="email" required placeholder="johndoe@email.com" data-fs-field>
+                <span class="field-error" data-fs-error="email"></span>
+
                 <label for="phone">Phone Number *</label>
-                <input type="tel" id="phone" name="phone" required placeholder="(508) 555-0199">
+                <input type="tel" id="phone" name="phone" required placeholder="(508) 555-0199" data-fs-field>
+                <span class="field-error" data-fs-error="phone"></span>
+
                 <label for="devices">Approximate Device Count</label>
-                <select id="devices" name="devices">
+                <select id="devices" name="devices" data-fs-field>
                     <option value="1">1 Device (Home Office / Remote User)</option>
                     <option value="2-5">2 - 5 Devices (Micro Business)</option>
                     <option value="6-15">6 - 15 Devices (Small Office)</option>
                     <option value="16+">16+ Devices (Commercial Enterprise)</option>
                 </select>
+                <span class="field-error" data-fs-error="devices"></span>
+
                 <label for="issue">Describe Your Technical Issue or Project *</label>
-                <textarea id="issue" name="message" required placeholder="Describe what infrastructure, network, software, or server support you need..."></textarea>
-                <button type="submit" class="submit-btn">Submit Request</button>
+                <textarea id="issue" name="message" required placeholder="Describe what infrastructure, network, software, or server support you need..." data-fs-field></textarea>
+                <span class="field-error" data-fs-error="message"></span>
+
+                <button type="submit" class="submit-btn" data-fs-submit-btn>Submit Request</button>
             </form>
         </div>
     </main>
@@ -233,5 +293,11 @@
             <p>Providing Precision IT Solutions with Veteran Integrity.</p>
         </div>
     </footer>
+
+    <script>
+        window.formspree = window.formspree || function () { (window.formspree.q = window.formspree.q || []).push(arguments); };
+        formspree('initForm', { formElement: '#it-service-form', formId: 'xjglzyzy' });
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
