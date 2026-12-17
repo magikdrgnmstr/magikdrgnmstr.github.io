@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IT Service Tiers - RT 9 East IT Services LLC</title>
-    <!-- 🟢 FIXED: Font Awesome link now correctly pulls the stylesheet from a valid CDN -->
-    <link rel="stylesheet" href="cloudflare.com">
     <style>
         body {
             background-image: url("MESPhereSS.jpg");
@@ -13,6 +13,9 @@
             font-family: sans-serif;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
             font-size: 20px;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
         }
         h1 {
             font-size: 50px;
@@ -39,6 +42,8 @@
             text-align: center;
             margin: 20px auto;
             width: fit-content;
+            max-width: calc(100% - 40px);
+            box-sizing: border-box;
         }
         nav ul { list-style: none; padding: 0; margin-top: 10px; }
         nav li { display: inline-block; margin: 0 15px; }
@@ -48,10 +53,12 @@
             display: flex;
             justify-content: center;
             align-items: stretch;
+            flex-wrap: wrap;
             gap: 25px;
             padding: 20px;
             max-width: 1200px;
             margin: 0 auto;
+            box-sizing: border-box;
         }
 
         /* 💵 Individual Tier Cards */
@@ -61,12 +68,14 @@
             border-radius: 12px;
             padding: 30px 20px;
             width: 30%;
+            min-width: 280px;
             text-align: center;
             box-shadow: 0 8px 16px rgba(0,0,0,0.6);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             transition: 0.3s;
+            box-sizing: border-box;
         }
 
         /* Highlight the middle "Most Popular" tier */
@@ -106,9 +115,11 @@
         .feature-list li {
             margin-bottom: 12px;
         }
-        .feature-list i {
+        .check {
             color: #28a745;
             margin-right: 10px;
+            font-weight: bold;
+            text-shadow: none;
         }
 
         /* 🟢 Action Button Utilities */
@@ -141,6 +152,32 @@
 
         a { color: #00ffff; font-weight: bold; text-decoration: none; }
         a:hover { color: white; text-decoration: underline; }
+
+        footer {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 20px 0;
+            margin-top: 50px;
+            font-size: 14px;
+            border-top: 1px solid #444;
+            text-align: center;
+            text-shadow: none;
+        }
+        footer p { margin: 5px 0; font-size: 14px; }
+        footer a { color: yellow; font-size: 14px; }
+
+        /* 📱 Stack the tier cards on narrow screens */
+        @media (max-width: 900px) {
+            h1 { font-size: 34px; }
+            .tier-card {
+                width: 100%;
+                max-width: 420px;
+            }
+            .tier-card.featured {
+                transform: none;
+            }
+            nav ul li a { font-size: 20px; }
+            nav li { margin: 0 8px; }
+        }
     </style>
 </head>
 <body>
@@ -162,7 +199,7 @@
 
 <hr>
 
-<div class="subtitle">Managed IT & Support Subscription Tiers</div>
+<div class="subtitle">Managed IT &amp; Support Subscription Tiers</div>
 
 <!-- 📦 START OF THE PRICING GRID -->
 <div class="pricing-grid">
@@ -174,29 +211,29 @@
             <div style="color: Orange; font-size: 16px;">Best for Remote Workers</div>
             <div class="price">$49<span> / month</span></div>
             <ul class="feature-list">
-                <li><i class="fas fa-check"></i> Remote Desktop Helpdesk</li>
-                <li><i class="fas fa-check"></i> Next-Business-Day Response</li>
-                <li><i class="fas fa-check"></i> Managed Antivirus Shield</li>
-                <li><i class="fas fa-check"></i> Critical OS Patching</li>
-                <li><i class="fas fa-check"></i> 1 Device Supported</li>
+                <li><span class="check">&#10004;</span> Remote Desktop Helpdesk</li>
+                <li><span class="check">&#10004;</span> Next-Business-Day Response</li>
+                <li><span class="check">&#10004;</span> Managed Antivirus Shield</li>
+                <li><span class="check">&#10004;</span> Critical OS Patching</li>
+                <li><span class="check">&#10004;</span> 1 Device Supported</li>
             </ul>
         </div>
         <a href="https://buy.stripe.com/eVqbJ28PSblx06j7gW3ks00" class="select-btn standard-btn">Get Started</a>
-    </div> <!-- 🛠️ FIXED: Removed the duplicate closing div that was here, keeping all cards inside the grid wrapper -->
+    </div>
 
     <!-- TIER 2: Professional (Featured) -->
     <div class="tier-card featured">
         <div>
-            <div style="background: #00ffff; color: black; display: inline-block; padding: 2px 12px; border-radius: 10px; font-size: 14px; font-weight: bold; margin-bottom: 5px;">MOST POPULAR</div>
+            <div style="background: #00ffff; color: black; display: inline-block; padding: 2px 12px; border-radius: 10px; font-size: 14px; font-weight: bold; margin-bottom: 5px; text-shadow: none;">MOST POPULAR</div>
             <h3>Proactive IT</h3>
             <div style="color: Orange; font-size: 16px;">Best for Small Offices</div>
             <div class="price">$129<span> / month</span></div>
             <ul class="feature-list">
-                <li><i class="fas fa-check"></i> 4-Hour Remote Response</li>
-                <li><i class="fas fa-check"></i> Proactive Threat Monitoring</li>
-                <li><i class="fas fa-check"></i> Cloud Backup Array (500GB)</li>
-                <li><i class="fas fa-check"></i> Network & Router Security</li>
-                <li><i class="fas fa-check"></i> Up to 3 Devices Supported</li>
+                <li><span class="check">&#10004;</span> 4-Hour Remote Response</li>
+                <li><span class="check">&#10004;</span> Proactive Threat Monitoring</li>
+                <li><span class="check">&#10004;</span> Cloud Backup Array (500GB)</li>
+                <li><span class="check">&#10004;</span> Network &amp; Router Security</li>
+                <li><span class="check">&#10004;</span> Up to 3 Devices Supported</li>
             </ul>
         </div>
         <a href="https://buy.stripe.com/8x26oI7LOdtFf1dfNs3ks02" class="select-btn featured-btn">Select Plan</a>
@@ -209,22 +246,30 @@
             <div style="color: Orange; font-size: 16px;">Best for Growing Businesses</div>
             <div class="price">$249<span> / month</span></div>
             <ul class="feature-list">
-                <li><i class="fas fa-check"></i> 1-Hour Urgent Response</li>
-                <li><i class="fas fa-check"></i> Priority On-Site Dispatch</li>
-                <li><i class="fas fa-check"></i> Full Cloud Backup (2TB)</li>
-                <li><i class="fas fa-check"></i> 24/7 Security Operations</li>
-                <li><i class="fas fa-check"></i> Server & NAS Management</li>
+                <li><span class="check">&#10004;</span> 1-Hour Urgent Response</li>
+                <li><span class="check">&#10004;</span> Priority On-Site Dispatch</li>
+                <li><span class="check">&#10004;</span> Full Cloud Backup (2TB)</li>
+                <li><span class="check">&#10004;</span> 24/7 Security Operations</li>
+                <li><span class="check">&#10004;</span> Server &amp; NAS Management</li>
             </ul>
         </div>
         <a href="https://buy.stripe.com/fZubJ2aY0exJ1an58O3ks03" class="select-btn standard-btn">Contact Us</a>
     </div>
 
-</div> 
+</div>
 <!-- 📦 END OF THE PRICING GRID -->
 
 <div style="text-align: center; margin-top: 40px; margin-bottom: 40px;">
     <a href="index.html" style="font-size: 24px;">Click here to return to home</a>
 </div>
+
+<footer>
+    <div class="footer-content">
+        <p><strong>RT 9 East IT Services LLC</strong> &middot; Three Rivers, MA 01080 &middot; <a href="tel:+14132381279">(413) 238-1279</a></p>
+        <p>&copy; 2026 RT 9 East IT Services LLC. All Rights Reserved.</p>
+        <p>Providing Precision IT Solutions with Veteran Integrity.</p>
+    </div>
+</footer>
 
 </body>
 </html>
