@@ -16,6 +16,7 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            overflow-x: hidden;
         }
         header {
             padding-top: 20px;
@@ -34,9 +35,12 @@
             gap: 15px; /* Creates consistent spacing between items */
             margin-bottom: 25px;
             width: 100%;
+            flex-wrap: wrap; /* Lets links wrap instead of forcing horizontal scroll */
+            padding: 0 15px;
+            box-sizing: border-box;
         }
         nav a {
-            font-size: 1.5em;
+            font-size: 1.2em;
             color: yellow;
             font-weight: bold;
             text-decoration: none;
@@ -153,7 +157,7 @@
             box-shadow: 0 0 15px #28a745;
             transform: scale(1.02);
         }
-        /* 🟢 FORMSPREE AJAX MESSAGING */
+        /* 🟢 FORM MESSAGING */
         .form-msg {
             display: none;
             padding: 15px;
@@ -249,10 +253,9 @@
             <div data-fs-success class="form-msg form-msg-success"></div>
             <div data-fs-error class="form-msg form-msg-error"></div>
 
-            <!-- 🟢 FORMSPREE AJAX FORM — action kept as no-JS fallback -->
+            <!-- 🟢 FORMSPREE FORM — action kept as no-JS fallback -->
             <form id="it-service-form" action="https://formspree.io/f/xjglzyzy" method="POST" class="it-form">
                 <input type="hidden" name="_subject" value="New IT Service Request from rt9east-itservices.com">
-                <input type="hidden" name="_replyto" value="email">
 
                 <label for="name">Your Name / Contact *</label>
                 <input type="text" id="name" name="name" required placeholder="John Doe" data-fs-field>
@@ -295,9 +298,71 @@
     </footer>
 
     <script>
-        window.formspree = window.formspree || function () { (window.formspree.q = window.formspree.q || []).push(arguments); };
-        formspree('initForm', { formElement: '#it-service-form', formId: 'xjglzyzy' });
+    (function () {
+        var form = document.getElementById('it-service-form');
+        if (!form) return;
+
+        var successBox = document.querySelector('[data-fs-success]');
+        var errorBox = document.querySelector('[data-fs-error]');
+        var btn = form.querySelector('[data-fs-submit-btn]');
+        var btnText = btn ? btn.textContent : '';
+
+        function clearMessages() {
+            successBox.textContent = '';
+            successBox.style.display = 'none';
+            errorBox.textContent = '';
+            errorBox.style.display = 'none';
+            form.querySelectorAll('.field-error').forEach(function (el) { el.textContent = ''; });
+            form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            clearMessages();
+            if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(function (res) {
+                return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+            })
+            .then(function (r) {
+                if (r.ok) {
+                    form.reset();
+                    successBox.textContent = 'Thank you — your request has been sent. I will reply within one business day.';
+                    successBox.style.display = 'block';
+                    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                var errs = (r.data && r.data.errors) || [];
+                if (!errs.length) {
+                    errorBox.textContent = 'Something went wrong. Please email michaell@rt9east-itservices.com instead.';
+                    errorBox.style.display = 'block';
+                }
+                errs.forEach(function (err) {
+                    var target = err.field ? form.querySelector('[data-fs-error="' + err.field + '"]') : null;
+                    if (target) {
+                        target.textContent = err.message;
+                        var input = form.querySelector('[name="' + err.field + '"]');
+                        if (input) input.setAttribute('aria-invalid', 'true');
+                    } else {
+                        errorBox.textContent = err.message || 'Submission failed.';
+                        errorBox.style.display = 'block';
+                    }
+                });
+            })
+            .catch(function () {
+                errorBox.textContent = 'Network error — please check your connection or email michaell@rt9east-itservices.com.';
+                errorBox.style.display = 'block';
+            })
+            .finally(function () {
+                if (btn) { btn.disabled = false; btn.textContent = btnText; }
+            });
+        });
+    })();
     </script>
-    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
