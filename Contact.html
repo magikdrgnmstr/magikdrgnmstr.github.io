@@ -18,6 +18,9 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
+        html {
+            overflow-x: hidden;
+        }
         header {
             padding-top: 20px;
             text-align: center;
@@ -78,12 +81,13 @@
             margin: 30px 0 30px 40px; /* Aligns block layout to the left with a clean 40px offset */
             box-shadow: 0 0 20px rgba(0,0,0,0.7);
             flex: 1;
-            max-width: 1100px;
+            max-width: calc(100% - 80px);
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             gap: 40px;
             text-align: left; /* Left align text inside container for forms */
+            box-sizing: border-box;
         }
         /* 📋 Columns */
         .contact-info {
@@ -95,6 +99,7 @@
             padding: 25px;
             border-radius: 10px;
             border: 1px solid orange;
+            box-sizing: border-box;
         }
         .email-text {
             font-size: 1.15em; /* Adjusted size slightly to fit the container bounds */
@@ -253,9 +258,10 @@
             <div data-fs-success class="form-msg form-msg-success"></div>
             <div data-fs-error class="form-msg form-msg-error"></div>
 
-            <!-- 🟢 FORMSPREE FORM — action kept as no-JS fallback -->
+            <!-- 🟢 FORMSPREE FORM — action + _next kept as the no-JS fallback path -->
             <form id="it-service-form" action="https://formspree.io/f/xjglzyzy" method="POST" class="it-form">
                 <input type="hidden" name="_subject" value="New IT Service Request from rt9east-itservices.com">
+                <input type="hidden" name="_next" value="https://rt9east-itservices.com/ThankYou.html">
 
                 <label for="name">Your Name / Contact *</label>
                 <input type="text" id="name" name="name" required placeholder="John Doe" data-fs-field>
@@ -306,6 +312,7 @@
         var errorBox = document.querySelector('[data-fs-error]');
         var btn = form.querySelector('[data-fs-submit-btn]');
         var btnText = btn ? btn.textContent : '';
+        var fallingBack = false;
 
         function clearMessages() {
             successBox.textContent = '';
@@ -316,30 +323,44 @@
             form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
         }
 
+        function nativeSubmit() {
+            fallingBack = true;
+            HTMLFormElement.prototype.submit.call(form);
+        }
+
         form.addEventListener('submit', function (e) {
+            if (fallingBack) { return; }
             e.preventDefault();
             clearMessages();
             if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
 
+            var controller = new AbortController();
+            var timer = setTimeout(function () { controller.abort(); }, 15000);
+
             fetch(form.action, {
                 method: 'POST',
                 body: new FormData(form),
-                headers: { 'Accept': 'application/json' }
+                headers: { 'Accept': 'application/json' },
+                signal: controller.signal
             })
             .then(function (res) {
-                return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+                return res.json().catch(function () { return {}; }).then(function (data) {
+                    return { ok: res.ok, status: res.status, data: data };
+                });
             })
             .then(function (r) {
+                clearTimeout(timer);
                 if (r.ok) {
                     form.reset();
                     successBox.textContent = 'Thank you — your request has been sent. I will reply within one business day.';
                     successBox.style.display = 'block';
                     successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (btn) { btn.disabled = false; btn.textContent = btnText; }
                     return;
                 }
                 var errs = (r.data && r.data.errors) || [];
                 if (!errs.length) {
-                    errorBox.textContent = 'Something went wrong. Please email michaell@rt9east-itservices.com instead.';
+                    errorBox.textContent = 'Submission failed (HTTP ' + r.status + '). Please email michaell@rt9east-itservices.com instead.';
                     errorBox.style.display = 'block';
                 }
                 errs.forEach(function (err) {
@@ -353,13 +374,14 @@
                         errorBox.style.display = 'block';
                     }
                 });
+                if (btn) { btn.disabled = false; btn.textContent = btnText; }
             })
             .catch(function () {
-                errorBox.textContent = 'Network error — please check your connection or email michaell@rt9east-itservices.com.';
-                errorBox.style.display = 'block';
-            })
-            .finally(function () {
-                if (btn) { btn.disabled = false; btn.textContent = btnText; }
+                clearTimeout(timer);
+                /* The Ajax request never completed — send it the normal way instead
+                   so the lead is not lost. This navigates to Formspree, then on to
+                   ThankYou.html via the _next field. */
+                nativeSubmit();
             });
         });
     })();
