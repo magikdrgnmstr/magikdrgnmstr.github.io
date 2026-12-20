@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Resume - Michael Ludwig</title>
-    <!-- Fixed: Added valid CDN link for Font Awesome icons -->
-    <link rel="stylesheet" href="https://cloudflare.com">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Michael Ludwig, RT 9 East IT Services</title>
+    <meta name="description" content="Resume of Michael Ludwig, founder of RT 9 East IT Services LLC. U.S. Army veteran with 30+ years in network administration, infrastructure, and cybersecurity.">
+    <link rel="canonical" href="https://rt9east-itservices.com/Resume.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Resume | Michael Ludwig, RT 9 East IT Services">
+    <meta property="og:description" content="U.S. Army veteran with 30+ years in network administration, infrastructure, and cybersecurity.">
+    <meta property="og:url" content="https://rt9east-itservices.com/Resume.html">
+    <meta property="og:image" content="https://rt9east-itservices.com/CompanyLogo3.jpg">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         body {
             /* Background image updated as requested */
@@ -38,7 +49,7 @@
         }
         nav ul { list-style: none; padding: 0; }
         nav li { display: inline-block; margin: 0 20px; }
-        
+
         .main-content {
             display: flex;
             justify-content: flex-start;
@@ -55,7 +66,7 @@
             background: rgba(0,0,0,0.3);
             height: 700px; /* Set layout block height matching the PDF */
         }
-        
+
         /* Fixed: Made the embed fill the parent layout block perfectly */
         .pdf-frame embed {
             width: 100%;
@@ -139,7 +150,7 @@
         <h1>Michael Ludwig's Resume</h1>
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
+                <li><a href="/">Home</a></li>
                 <li><a href="Welcome.html">Welcome</a></li>
                 <li><a href="CompanyBackground.html">Company Background</a></li>
                 <li><a href="Certificates.html">Certificates</a></li>
@@ -154,7 +165,6 @@
     <div class="main-content">
         <!-- LEFT SIDE: Resume PDF -->
         <div class="pdf-frame">
-            <!-- Fixed: Changed application/docx to application/pdf -->
             <embed src="Michael Ludwig Res SC06.pdf" type="application/pdf" />
         </div>
 
@@ -167,24 +177,23 @@
             <p>
                 Secure your infrastructure. Protect your home office or business from ransomware threats with this diagnostic 10-point checklist.
             </p>
-            
+
             <!-- INTEGRATED LIVE FORMSPREE LINK BELOW -->
             <form action="https://formspree.io/f/xojrbezr" method="POST">
-                <!-- Note: Ensure your redirection URL includes http:// or https:// -->
-                <input type="hidden" name="_next" value="https://rt9east-itservices.com">
-                
+                <input type="hidden" name="_next" value="https://rt9east-itservices.com/">
+
                 <label for="name">Full Name</label>
                 <input type="text" id="name" name="name" required placeholder="John Doe">
-                
+
                 <label for="company">Business Name</label>
                 <input type="text" id="company" name="company" placeholder="Company LLC">
-                
+
                 <label for="email">Business Email</label>
                 <input type="email" id="email" name="email" required placeholder="johndoe@business.com">
-                
+
                 <label for="phone">Phone Number</label>
                 <input type="tel" id="phone" name="phone" required placeholder="(508) 555-0199">
-                
+
                 <button type="submit" class="download-btn">
                     <i class="fas fa-file-download"></i> Get Free Checklist
                 </button>
@@ -193,7 +202,7 @@
     </div>
 
     <div style="text-align: center; margin-top: 20px; margin-bottom: 40px;">
-        <a href="index.html" style="font-size: 24px; color: #00ffff;">Click here to return to home</a>
+        <a href="/" style="font-size: 24px; color: #00ffff;">Click here to return to home</a>
     </div>
 
 </body>
